@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equip · Cronograma do projeto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Gate de experiência (padrão "enhance-xp" do arquivo de referência): animações só sem reduced-motion. */
+(function(){try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.add(r?'no-enhance':'enhance')}catch(e){}})();
+</script>
+<style>
+/* VOICE: editorial de estúdio — calmo, preciso, acolhedor; o cliente acompanha, não lê contrato.
+   IDEA: um caderno de produção impresso: régua de datas, fichas de etapa, carimbo de aprovação.
+   PICTURE: régua de dezembro no hero com as janelas das etapas e o marco de 04.12; Fase 02 em tracejado, sem datas.
+   COLOUR & TYPE: DS Murilo Ortega — tinta #252422 sobre papel #f4f4f4, branco, cinzas; DM Sans 700 + itálico cinza, DM Mono nos rótulos.
+   LAYOUT: grid 12 col até 1425px, hairlines entre seções, nav local com vidro fosco; motion: reveal escalonado + scrub de dependência. */
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f4f4f4,#1c1b19);
+  --card:light-dark(#ffffff,#252422);
+  --panel:light-dark(#f5f4f0,#22211f);
+  --fill:light-dark(#e8e7e3,#2e2d2a);
+  --ink:light-dark(#252422,#f4f4f4);
+  --ink-2:light-dark(#3d3d3b,#d6d5d1);
+  --muted:light-dark(#6b6b6b,#a3a29e);
+  --faint:light-dark(#b5b4b0,#5c5b57);
+  --line:light-dark(#bcbcbc,rgba(255,255,255,.16));
+  --subtle:light-dark(rgba(37,36,34,.08),rgba(255,255,255,.08));
+  --inv-bg:light-dark(#252422,#f4f4f4);
+  --inv-fg:light-dark(#ffffff,#252422);
+  --inv-muted:light-dark(rgba(255,255,255,.55),rgba(37,36,34,.6));
+  --inv-line:light-dark(rgba(255,255,255,.14),rgba(37,36,34,.16));
+  --glass:light-dark(rgba(244,244,244,.72),rgba(28,27,25,.72));
+  --sans:'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'DM Mono',ui-monospace,'Courier New',monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gut:clamp(1.25rem,4vw,3rem);
+  --sec:clamp(4.5rem,10vw,9rem);
+  --w:1425px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--gut)}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec{padding:var(--sec) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+.sec-head .mono{grid-column:1/4;padding-top:.9em}
+.sec-head h2{grid-column:4/12;margin:0;font:700 clamp(2rem,4.2vw,3.6rem)/1.04 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+.sec-head p{grid-column:4/11;margin:1.25rem 0 0;font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--muted);max-width:44ch}
+h2 em,h1 em{font-style:italic;font-weight:500;color:var(--muted)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- nav local (glass) ---------- */
+.nav{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:saturate(1.4) blur(24px);-webkit-backdrop-filter:saturate(1.4) blur(24px);border-bottom:1px solid var(--subtle)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{font:700 15px/1 var(--sans);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.brand span{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:10px 10px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.links a:hover{color:var(--ink)}
+.links a.on{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(3.5rem,9vw,8rem) 0 clamp(3rem,6vw,5rem)}
+.hero h1{font:700 clamp(2.75rem,7.4vw,6.4rem)/.98 var(--sans);letter-spacing:-.035em;margin:1.5rem 0 0;max-width:13ch;text-wrap:balance}
+.hero .lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(2rem,4vw,3.5rem);align-items:end}
+.hero .lead p{grid-column:1/7;margin:0;font-size:clamp(1.1rem,1.6vw,1.35rem);line-height:1.5;color:var(--ink-2);max-width:40ch}
+.meta{grid-column:8/13;display:grid;border-top:1px solid var(--ink)}
+.meta div{display:grid;grid-template-columns:9.5rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.meta b{font-weight:500}
+/* régua de dezembro */
+.ruler{margin-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--ink);padding-top:18px}
+.ruler-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.rgrid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr)) minmax(0,4.2fr);border-left:1px solid var(--line)}
+.day{border-right:1px solid var(--line);padding:6px 0 10px 6px;min-height:52px}
+.day b{display:block;font:500 clamp(.95rem,1.5vw,1.35rem)/1 var(--sans);letter-spacing:-.02em}
+.day i{font:500 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.day.we{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--subtle) 5px 6px)}
+.phase2cell{border-right:0;padding:6px 0 10px 12px;display:flex;align-items:flex-start}
+.tracks{display:grid;grid-template-columns:repeat(15,minmax(0,1fr)) minmax(0,4.2fr);row-gap:8px;margin-top:10px}
+.bar{height:34px;background:var(--ink);color:var(--inv-fg);font:500 10px/34px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:left;text-decoration:none;transition:opacity .25s}
+.bar:hover{opacity:.82}
+.bar.soft{background:var(--fill);color:var(--ink)}
+.bar.ghost{background:transparent;color:var(--muted);border:1px dashed var(--muted);line-height:32px}
+.bar.flag{background:transparent;color:var(--ink);border:1px solid var(--ink);line-height:32px;position:relative;padding-left:22px}
+.bar.flag::before{content:"";position:absolute;left:8px;top:13px;width:7px;height:7px;background:var(--ink);transform:rotate(45deg)}
+.ruler-note{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
+.ruler-note span{display:inline-flex;align-items:center;gap:8px}
+.sh{display:none}
+.sw{width:14px;height:10px;display:inline-block;background:var(--ink)}
+.sw.s{background:var(--fill)}.sw.g{background:none;border:1px dashed var(--muted)}.sw.w{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--faint) 3px 4px)}
+
+/* ---------- visão geral ---------- */
+.phases{display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr);align-items:stretch}
+.ph{background:var(--card);padding:clamp(1.75rem,3vw,2.75rem);border:1px solid var(--line)}
+.ph.two{background:transparent;border-style:dashed;border-color:var(--muted)}
+.ph h3{font:700 clamp(1.5rem,2.4vw,2.1rem)/1.08 var(--sans);letter-spacing:-.02em;margin:.75rem 0 1.5rem}
+.ph ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ph li{padding:11px 0;border-bottom:1px solid var(--subtle);display:flex;gap:14px}
+.ph li::before{content:"";flex:none;width:6px;height:6px;margin-top:.62em;background:var(--ink)}
+.ph.two li::before{background:none;border:1px solid var(--muted)}
+.ph .foot{margin-top:1.5rem}
+.gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 10px;text-align:center}
+.gate .line{position:relative;width:100%;height:1px;background:var(--line)}
+.gate .line i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,1))}
+.gate .lock{width:42px;height:42px;border:1px solid var(--ink);display:grid;place-items:center;background:var(--paper)}
+.gate .lock svg{width:18px;height:18px}
+
+/* ---------- timeline ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:10px 24px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:10px}
+.st{--c:var(--ink);display:inline-flex;align-items:center;gap:8px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.dot{width:12px;height:12px;flex:none;border:1px solid var(--ink);position:relative}
+.dot.dev{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.dot.aguardando{border-radius:50%}
+.dot.aguardando::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink)}
+.dot.aprovada{background:var(--ink)}
+.dot.concluida{background:var(--ink)}
+.dot.concluida::after{content:"";position:absolute;left:3px;top:1px;width:3px;height:6px;border:solid var(--inv-fg);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--ink);background:transparent;border-radius:4px;font:700 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.phase-label{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:28px 0 18px;align-items:end}
+.phase-label .mono{grid-column:1/4}
+.phase-label h3{grid-column:4/13;margin:0;font:700 clamp(1.4rem,2.2vw,1.9rem)/1.1 var(--sans);letter-spacing:-.02em}
+.stages{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.stage{border-bottom:1px solid var(--line)}
+.stage>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;padding:clamp(18px,2.2vw,28px) 0;transition:padding .45s var(--ease)}
+.stage>button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.stage .num{grid-column:1/2;font:500 13px/1 var(--mono);color:var(--muted)}
+.stage .name{grid-column:2/7;font:700 clamp(1.2rem,2vw,1.7rem)/1.15 var(--sans);letter-spacing:-.02em}
+.stage .when{grid-column:7/10;font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.stage .when small{display:block;color:var(--muted);font-size:10.5px;letter-spacing:.1em;margin-top:3px}
+.stage .stc{grid-column:10/12}
+.stage .tog{grid-column:12/13;justify-self:end;width:36px;height:36px;border:1px solid var(--line);display:grid;place-items:center;transition:transform .45s var(--ease),background .25s,border-color .25s}
+.stage .tog::before,.stage .tog::after{content:"";grid-area:1/1;width:12px;height:1.5px;background:var(--ink)}
+.stage .tog::after{transform:rotate(90deg);transition:transform .45s var(--ease)}
+.stage>button:hover .tog{border-color:var(--ink)}
+.stage>button[aria-expanded=true] .tog::after{transform:rotate(0)}
+.stage>button:hover .name{opacity:.72}
+.badge{display:inline-block;margin-top:8px;font:500 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 7px;border:1px solid var(--ink)}
+.badge.solid{background:var(--ink);color:var(--inv-fg)}
+.stage.key{background:var(--card);box-shadow:inset 3px 0 0 var(--ink)}
+.stage.key>button,.stage.key .body{padding-left:clamp(14px,1.6vw,22px);padding-right:clamp(14px,1.6vw,22px)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.body>div{overflow:hidden}
+.stage.open .body{grid-template-rows:1fr}
+.inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 24px;padding:0 0 clamp(24px,3vw,40px)}
+.inner .desc{grid-column:2/7;font-size:1.05rem;line-height:1.6;margin:0;color:var(--ink-2)}
+.inner .obj{grid-column:7/12;border-left:1px solid var(--line);padding-left:20px}
+.inner .obj p{margin:.4rem 0 0}
+.inner .col{border-top:1px solid var(--line);padding-top:12px}
+.inner .c1{grid-column:2/7}
+.inner .c2{grid-column:7/12}
+.inner ul{margin:.6rem 0 0;padding:0;list-style:none}
+.inner li{padding:5px 0 5px 18px;position:relative}
+.inner li::before{content:"";position:absolute;left:0;top:.95em;width:8px;height:1px;background:var(--ink)}
+.mk{grid-column:2/12;display:flex;gap:16px;align-items:flex-start;background:var(--inv-bg);color:var(--inv-fg);padding:18px 20px;margin-top:6px}
+.mk .mono{color:var(--inv-muted)}
+.mk p{margin:.3rem 0 0}
+.mk.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.mk.line .mono{color:var(--muted)}
+/* dependência */
+.dep{margin:clamp(3rem,6vw,5rem) 0 0;background:var(--inv-bg);color:var(--inv-fg);padding:clamp(2rem,4vw,3.5rem)}
+.dep .mono{color:var(--inv-muted)}
+.dep h3{font:700 clamp(1.8rem,3.4vw,3rem)/1.05 var(--sans);letter-spacing:-.025em;margin:.9rem 0 1.25rem;max-width:20ch;text-wrap:balance}
+.dep h3 em{color:var(--inv-muted)}
+.dep>p{max-width:62ch;margin:0 0 .9rem;color:var(--inv-fg);opacity:.86}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);align-items:center;margin-top:clamp(1.75rem,3vw,2.5rem);border-top:1px solid var(--inv-line);padding-top:clamp(1.5rem,3vw,2rem)}
+.node{border:1px solid var(--inv-line);padding:16px}
+.node b{display:block;font:700 clamp(1rem,1.5vw,1.2rem)/1.2 var(--sans);margin:8px 0 6px;letter-spacing:-.01em}
+.node small{color:var(--inv-muted);font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.arr{height:1px;background:var(--inv-line);position:relative;margin:0 8px}
+.arr::after{content:"";position:absolute;right:-1px;top:-4px;width:8px;height:8px;border:solid var(--inv-fg);border-width:1px 1px 0 0;transform:rotate(45deg);opacity:.6}
+.note{border-left:2px solid var(--inv-fg);padding:4px 0 4px 16px;margin-top:clamp(1.5rem,3vw,2rem);font-size:15px;max-width:70ch}
+
+/* ---------- reuniões ---------- */
+.meets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.meet{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meet:last-child{border-right:0}
+.meet button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:clamp(20px,2.4vw,32px) clamp(18px,2vw,28px);transition:background .3s var(--ease)}
+.meet button:hover{background:var(--card)}
+.meet button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.meet .n{font:700 clamp(3rem,5vw,4.5rem)/1 var(--sans);letter-spacing:-.04em}
+.meet h3{font:700 1.2rem/1.2 var(--sans);letter-spacing:-.01em;margin:1.25rem 0 .9rem;min-height:2.4em}
+.meet .row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.pill{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--muted);color:var(--muted);padding:5px 8px;border-radius:9999px;white-space:nowrap}
+.meet .more{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.meet .more::after{content:" +";}
+.meet.open .more::after{content:" −"}
+.meet .body .mp{padding:0 clamp(18px,2vw,28px) clamp(20px,2.4vw,28px);margin:0}
+.meet .body .mp b{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.meet.open .body{grid-template-rows:1fr}
+.meet.open button{background:var(--card)}
+.meet.open{background:var(--card)}
+
+/* ---------- participação ---------- */
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ck{border-top:1px solid var(--ink);padding-top:16px}
+.ck h3{font:700 1.15rem/1.2 var(--sans);margin:.6rem 0 1rem;letter-spacing:-.01em}
+.ck label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--subtle);cursor:pointer;min-height:44px}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:2px 0 0;border:1px solid var(--ink);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.ck input::after{content:"";width:5px;height:10px;border:solid var(--inv-fg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0;transition:opacity .2s}
+.ck input:checked{background:var(--ink)}
+.ck input:checked::after{opacity:1}
+.ck input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.ck .count{margin-top:12px}
+.warn{margin-top:clamp(2rem,4vw,3rem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;background:var(--card);border:1px solid var(--ink);padding:clamp(20px,3vw,32px)}
+.warn .mono{grid-column:1/4}
+.warn p{grid-column:4/12;margin:0;font-size:1.1rem;line-height:1.55}
+.checks-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;align-items:center}
+
+/* ---------- entregáveis (galeria com snap) ---------- */
+.gal{position:relative}
+.gal .track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,calc((100% - 72px)/4));gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.gal .track::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;min-height:100%;transition:border-color .3s var(--ease),transform .5s var(--ease)}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card .n{font:700 clamp(3.5rem,6vw,5rem)/1 var(--sans);letter-spacing:-.05em;color:var(--fill);-webkit-text-stroke:1px var(--faint)}
+.card h3{font:700 1.5rem/1.1 var(--sans);letter-spacing:-.02em;margin:2.5rem 0 1rem}
+.card ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.card li{padding:9px 0;border-bottom:1px solid var(--subtle);font-size:15px}
+.gal-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.ib:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.ib:disabled{opacity:.3;cursor:default}
+.ib svg{width:16px;height:16px}
+
+/* ---------- fora do escopo ---------- */
+.out{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;background:var(--panel);padding:clamp(24px,4vw,48px);border:1px solid var(--subtle)}
+.out .lhs{grid-column:1/5}
+.out .lhs h3{font:700 clamp(1.4rem,2.2vw,1.9rem)/1.1 var(--sans);letter-spacing:-.02em;margin:.8rem 0 1rem}
+.out .lhs p{color:var(--ink-2);margin:0 0 .9rem}
+.out ul{grid-column:6/13;list-style:none;margin:0;padding:0;columns:2;column-gap:32px;border-top:1px solid var(--line)}
+.out li{break-inside:avoid;padding:11px 0 11px 26px;border-bottom:1px solid var(--subtle);position:relative}
+.out li::before{content:"";position:absolute;left:2px;top:50%;width:12px;height:1px;background:var(--muted)}
+
+/* ---------- contato ---------- */
+.close{background:var(--inv-bg);color:var(--inv-fg);padding:var(--sec) 0 clamp(2rem,4vw,3rem)}
+.close .mono{color:var(--inv-muted)}
+.close h2{font:700 clamp(2.2rem,5.2vw,4.6rem)/1.02 var(--sans);letter-spacing:-.03em;margin:1.25rem 0 0;max-width:18ch;text-wrap:balance}
+.close h2 em{color:var(--inv-muted)}
+.close .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--inv-line);padding-top:clamp(1.5rem,3vw,2rem)}
+.close .cols p{grid-column:1/7;margin:0;font-size:1.15rem;line-height:1.6;opacity:.88}
+.sign{grid-column:8/13}
+.sign b{display:block;font:700 1.6rem/1.1 var(--sans);letter-spacing:-.02em}
+.sign .mail{display:inline-block;margin-top:1.5rem;font:500 1.05rem/1.4 var(--sans);text-decoration:none;border-bottom:1px solid var(--inv-muted);padding-bottom:2px;transition:border-color .25s}
+.sign .mail:hover{border-color:var(--inv-fg)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(4rem,8vw,7rem);padding-top:18px;border-top:1px solid var(--inv-line)}
+
+/* ---------- topo ---------- */
+.top{position:fixed;right:clamp(16px,2.5vw,32px);bottom:clamp(16px,2.5vw,32px);z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease),background .25s,color .25s}
+.top.show{opacity:1;transform:none;pointer-events:auto}
+.top:hover{background:var(--ink);color:var(--paper)}
+.top svg{width:18px;height:18px}
+
+/* ---------- motion (escopo .enhance, como o gate da referência) ---------- */
+.enhance .rv{opacity:0;transform:translateY(14px);transition:opacity .65s var(--ease) var(--d,0s),transform .65s var(--ease) var(--d,0s)}
+.enhance .rv.in{opacity:1;transform:none}
+.enhance .words .w{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .5s var(--ease),transform .65s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.enhance .words.in .w{opacity:1;transform:none}
+.enhance .tracks .bar{transform:scaleX(0);transition:transform .9s var(--ease) var(--d,0s)}
+.enhance .tracks.in .bar{transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1068px){
+  .phases{grid-template-columns:1fr}
+  .gate{flex-direction:row;padding:20px 0}
+  .gate .line{flex:1;width:auto}
+  .meets{grid-template-columns:1fr}
+  .meet{border-right:0}
+  .meet h3{min-height:0}
+  .checks{grid-template-columns:1fr 1fr}
+  .gal .track{grid-auto-columns:minmax(280px,calc((100% - 24px)/2))}
+}
+@media (max-width:900px){
+  .sec-head .mono,.sec-head h2,.sec-head p{grid-column:1/-1}
+  .sec-head h2{margin-top:.75rem}
+  .hero .lead p,.meta{grid-column:1/-1}
+  .stage>button{grid-template-columns:2.5rem minmax(0,1fr) auto;gap:6px 14px}
+  .stage .num{grid-column:1;grid-row:1/3;align-self:start;padding-top:6px}
+  .stage .name{grid-column:2}
+  .stage .when{grid-column:2;grid-row:2}
+  .stage .stc{grid-column:2;grid-row:3}
+  .stage .tog{grid-column:3;grid-row:1/3;align-self:start}
+  .inner{grid-template-columns:1fr;padding-left:calc(2.5rem + 14px)}
+  .inner>*{grid-column:1/-1!important}
+  .inner .obj{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}
+  .phase-label .mono,.phase-label h3{grid-column:1/-1}
+  .chain{grid-template-columns:1fr;gap:0}
+  .arr{width:1px;height:28px;margin:0 0 0 24px}
+  .arr::after{right:-4px;top:auto;bottom:0;transform:rotate(135deg)}
+  .warn .mono,.warn p{grid-column:1/-1}
+  .out .lhs,.out ul{grid-column:1/-1}
+  .close .cols p,.sign{grid-column:1/-1}
+  .rgrid,.tracks{grid-template-columns:repeat(15,minmax(0,1fr)) minmax(0,2.6fr)}
+  .day i{display:none}
+}
+@media (max-width:600px){
+  .checks{grid-template-columns:1fr}
+  .out ul{columns:1}
+  .gal .track{grid-auto-columns:86%}
+  
+  .brand span{display:none}
+  .nav .wrap{gap:12px}
+  .meta div{grid-template-columns:8rem 1fr}
+  .day{padding-left:2px;min-height:40px}
+  .day b{font-size:.8rem}
+  .bar{font-size:0;padding:0}
+  .bar.flag::before{left:50%;margin-left:-4px}
+  .phase2cell .lg{display:none}.phase2cell .sh{display:inline}
+  .ruler-scroll{overflow-x:auto}
+}
+</style>
+
+</head>
+<body>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Murilo Ortega<span>Equip · Cronograma</span></a>
+    <div class="links" id="links">
+      <a href="#visao">Visão geral</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#reunioes">Reuniões</a>
+      <a href="#participacao">Participação</a>
+      <a href="#entregaveis">Entregáveis</a>
+      <a href="#escopo">Escopo</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- 01 · ABERTURA -->
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="mono rv">Equip Transmissões · Acompanhamento do projeto</div>
+    <h1 class="words" data-words>Uma nova fase para a EQUIP <em>começa aqui.</em></h1>
+    <div class="lead">
+      <p class="rv" style="--d:.15s">Planejamento, criação e desenvolvimento de uma nova linguagem visual para fortalecer a apresentação da EQUIP Transmissões.</p>
+      <div class="meta rv" style="--d:.25s">
+        <div><span class="mono">Projeto</span><b>Evolução de marca e materiais institucionais</b></div>
+        <div><span class="mono">Início</span><b>01.12.2026</b></div>
+        <div><span class="mono">Responsável criativo</span><b>Murilo Ortega</b></div>
+      </div>
+    </div>
+
+    <div class="ruler rv" style="--d:.3s" aria-label="Régua de dezembro de 2026 com as janelas previstas da Fase 01">
+      <div class="ruler-top">
+        <span class="mono">Dezembro 2026 · Fase 01</span>
+        <span class="mono">Duas fases conectadas · a Fase 02 começa a partir da identidade aprovada</span>
+      </div>
+      <div class="ruler-scroll">
+        <div class="rgrid" id="days"></div>
+        <div class="tracks" id="tracks">
+          <a class="bar" href="#e01" style="grid-column:1/5;--d:.1s" title="Etapa 01 · Imersão e diagnóstico · 01 a 04.12">01 · Imersão</a>
+          <span style="grid-column:5/7"></span>
+          <a class="bar flag" href="#e02" style="grid-column:7/8;--d:.25s" title="Etapa 02 · Reunião de aprovação do logotipo · 07.12">02</a>
+          <span style="grid-column:8/16"></span>
+          <span style="grid-column:1/7"></span>
+          <a class="bar soft" href="#e03" style="grid-column:7/15;--d:.4s" title="Etapa 03 · Desenvolvimento da identidade · 07 a 14.12">03 · Desenvolvimento</a>
+          <a class="bar" href="#e04" style="grid-column:15/16;--d:.55s" title="Etapa 04 · Primeira apresentação · 15.12">04</a>
+          <a class="bar ghost" href="#fase2" style="grid-column:16/17;grid-row:1/3;height:auto;line-height:1.3;padding:10px;white-space:normal;--d:.7s" title="Fase 02 · sem datas definidas">05 → Fase 02 · a definir</a>
+        </div>
+      </div>
+      <div class="ruler-note mono">
+        <span><i class="sw"></i>Etapa prevista</span>
+        <span><i class="sw s"></i>Desenvolvimento</span>
+        <span><i class="sw g"></i>Datas a definir</span>
+        <span><i class="sw w"></i>Fim de semana</span>
+        <span>◆ Reunião de aprovação · 07.12</span><span>04 · Primeira apresentação · 15.12</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 02 · VISÃO GERAL -->
+<section class="sec" id="visao">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">02 · Visão geral</span>
+      <h2 class="words" data-words>Duas fases, <em>uma depende da outra.</em></h2>
+      <p class="rv">Primeiro construímos a identidade. Depois, com a marca aprovada, ela passa a organizar a forma como a EQUIP apresenta todo o seu portfólio.</p>
+    </div>
+    <div class="phases" id="phases">
+      <article class="ph rv">
+        <span class="mono">Fase 01 · Início 01.12.2026</span>
+        <h3>Identidade e sistema visual</h3>
+        <ul>
+          <li>Diagnóstico e direção criativa</li>
+          <li>Redesign do logotipo</li>
+          <li>Desenvolvimento da identidade visual</li>
+          <li>Aplicações demonstrativas</li>
+          <li>Cartão de visita</li>
+          <li>Guia básico de identidade</li>
+        </ul>
+      </article>
+      <div class="gate rv" style="--d:.15s" aria-label="Dependência: a Fase 02 só começa após a aprovação da identidade">
+        <div class="line"><i id="depline"></i></div>
+        <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <span class="mono">Identidade<br>aprovada</span>
+      </div>
+      <article class="ph two rv" style="--d:.3s" id="fase2-card">
+        <span class="mono">Fase 02 · Início após a aprovação</span>
+        <h3>Catálogo institucional</h3>
+        <ul>
+          <li>Estrutura editorial</li>
+          <li>Organização de categorias</li>
+          <li>Apresentação institucional</li>
+          <li>Organização de marcas e produtos</li>
+          <li>Projeto gráfico</li>
+          <li>Diagramação de até 100 páginas</li>
+          <li>Preparação dos arquivos finais</li>
+        </ul>
+        <p class="foot mono">O catálogo não começa antes da aprovação da identidade visual.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · LINHA DO TEMPO -->
+<section class="sec" id="cronograma">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">03 · Cronograma</span>
+      <h2 class="words" data-words>Cada etapa, <em>no seu tempo.</em></h2>
+      <p class="rv">Toque em uma etapa para ver o que acontece, o que é entregue e onde a participação da EQUIP faz diferença. As datas são previsões e acompanham as aprovações.</p>
+    </div>
+
+    <div class="legend mono" aria-label="Legenda de status" id="legend"></div>
+    <div class="tools">
+      <span class="mono" id="statusline">Projeto em preparação · nenhuma etapa iniciada</span>
+      <button class="btn" type="button" id="toggleall" aria-pressed="false">Abrir todas</button>
+    </div>
+
+    <div class="phase-label"><span class="mono">Fase 01</span><h3>Identidade visual, logotipo, cartão e guia</h3></div>
+    <ol class="stages" id="f1"></ol>
+
+    <div class="dep" id="fase2">
+      <span class="mono">Fase 02 · Catálogo institucional</span>
+      <h3>Uma nova identidade. <em>Uma nova forma de apresentar o portfólio.</em></h3>
+      <p>O catálogo institucional será desenvolvido a partir da identidade visual aprovada, garantindo consistência entre a nova marca e sua apresentação comercial.</p>
+      <p>Por isso, essa etapa terá início somente após a conclusão e aprovação da identidade visual e o recebimento dos conteúdos necessários pela EQUIP.</p>
+      <div class="chain" role="list" aria-label="Requisitos para iniciar o catálogo">
+        <div class="node" role="listitem"><span class="mono">Requisito 1</span><b>Identidade aprovada</b><small>Pendente</small></div>
+        <div class="arr" aria-hidden="true"></div>
+        <div class="node" role="listitem"><span class="mono">Requisito 2</span><b>Conteúdo recebido</b><small>Pendente</small></div>
+        <div class="arr" aria-hidden="true"></div>
+        <div class="node" role="listitem"><span class="mono">Resultado</span><b>Catálogo iniciado</b><small>Aguarda os requisitos</small></div>
+      </div>
+      <p class="note">O cronograma do catálogo será estabelecido após a aprovação da identidade visual e o recebimento dos materiais necessários. Seu prazo de execução começa a contar a partir da confirmação desses requisitos.</p>
+    </div>
+
+    <div class="phase-label"><span class="mono">Fase 02</span><h3>Catálogo institucional · até 100 páginas</h3></div>
+    <ol class="stages" id="f2"></ol>
+  </div>
+</section>
+
+<!-- 04 · REUNIÕES -->
+<section class="sec" id="reunioes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">04 · Reuniões e marcos</span>
+      <h2 class="words" data-words>Três conversas <em>que definem o projeto.</em></h2>
+      <p class="rv">As datas aparecem como previsão até serem confirmadas em agenda com a EQUIP.</p>
+    </div>
+    <div class="meets" id="meets"></div>
+  </div>
+</section>
+
+<!-- 05 · PARTICIPAÇÃO -->
+<section class="sec" id="participacao">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">05 · Participação da EQUIP</span>
+      <h2 class="words" data-words>O projeto também acontece <em>com a participação de vocês.</em></h2>
+      <p class="rv">O cronograma anda no ritmo das trocas. Quanto antes os materiais chegam e as decisões são tomadas, mais fluido fica cada passo.</p>
+    </div>
+    <div class="checks" id="checks"></div>
+    <div class="checks-foot">
+      <span class="mono">As marcações ficam salvas apenas neste navegador</span>
+      <button class="btn" type="button" id="resetchecks">Limpar marcações</button>
+    </div>
+    <div class="warn rv">
+      <span class="mono">Importante</span>
+      <p>Informações técnicas, códigos, especificações e compatibilidades são fornecidos e validados pela própria EQUIP. O estúdio organiza, hierarquiza e diagrama esses conteúdos, sem alterar seu teor técnico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · ENTREGÁVEIS -->
+<section class="sec" id="entregaveis">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono rv">06 · Entregáveis</span>
+      <h2 class="words" data-words>O que a EQUIP <em>recebe ao final.</em></h2>
+    </div>
+    <div class="gal">
+      <div class="track" id="track" tabindex="0" aria-label="Entregáveis do projeto"></div>
+      <div class="gal-nav">
+        <button class="ib" type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="ib" type="button" id="next" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · FORA DO ESCOPO -->
+<section class="sec" id="escopo">
+  <div class="wrap">
+    <div class="out rv">
+      <div class="lhs">
+        <span class="mono">07 · Limites do projeto</span>
+        <h3>O que não está incluído</h3>
+        <p>O investimento contratado contempla o desenvolvimento criativo e a entrega dos arquivos digitais.</p>
+        <p>O estúdio pode apresentar cotações de gráficas e alternativas de produção. A impressão e a logística completa são contratadas separadamente, mediante orçamento aprovado.</p>
+      </div>
+      <ul>
+        <li>Impressão do catálogo</li>
+        <li>Impressão dos cartões</li>
+        <li>Acabamento gráfico</li>
+        <li>Frete</li>
+        <li>Transporte</li>
+        <li>Entrega de exemplares físicos</li>
+        <li>Gestão de logística com gráficas</li>
+        <li>Produção fotográfica</li>
+        <li>Redação técnica</li>
+        <li>Pesquisa de códigos e compatibilidades</li>
+        <li>Serviços adicionais não previstos no escopo</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · CONTATO -->
+<section class="close" id="contato">
+  <div class="wrap">
+    <span class="mono rv">08 · Acompanhamento</span>
+    <h2 class="words" data-words>Um projeto bem conduzido depende <em>de clareza em cada etapa.</em></h2>
+    <div class="cols">
+      <p class="rv">Nosso compromisso é construir uma identidade que represente a experiência, a especialização e a autoridade da EQUIP, respeitando cada fase do processo e garantindo consistência entre estratégia, criação e aplicação.</p>
+      <div class="sign rv" style="--d:.15s">
+        <b>Murilo Ortega</b>
+        <span class="mono">Branding · Design · Estratégia</span><br>
+        <a class="mail" href="mailto:contato.muriloortega1@gmail.com">contato.muriloortega1@gmail.com</a>
+      </div>
+    </div>
+    <div class="legal mono"><span>Murilo Ortega · 2026</span><span>Datas previstas, sujeitas às aprovações do projeto</span></div>
+  </div>
+</section>
+</main>
+
+<button class="top" type="button" id="top" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script>
+{
+/* =========================================================
+   STATUS DAS ETAPAS — único ponto a editar ao longo do projeto.
+   Valores: planejada · dev · aguardando · aprovada · concluida
+   ========================================================= */
+const STATUS = {
+  e01:'planejada', e02:'planejada', e03:'planejada', e04:'planejada', e05:'planejada',
+  e06:'planejada', e07:'planejada', e08:'planejada', e09:'planejada'
+};
+const ST_LABEL = {planejada:'Planejada',dev:'Em desenvolvimento',aguardando:'Aguardando aprovação',aprovada:'Aprovada',concluida:'Concluída'};
+const ST_DOT = {planejada:'',dev:'dev',aguardando:'aguardando',aprovada:'aprovada',concluida:'concluida'};
+
+const F1 = [
+ {id:'e01',name:'Imersão e diagnóstico',when:'01 a 04.12.2026',sub:'Primeira semana de dezembro',
+  desc:'Leitura completa da marca como ela existe hoje: identidade, materiais, presença digital e aplicações físicas no dia a dia da empresa.',
+  obj:'Entender o que a EQUIP construiu em 23 anos e o que precisa evoluir, antes de qualquer proposta visual.',
+  ent:['Análise da identidade atual','Avaliação dos materiais existentes','Análise da presença digital','Estudo das aplicações físicas da marca','Organização das referências e necessidades'],
+  entLabel:'Atividades',
+  cli:['Envio de fotografias de veículos, uniformes, caixas, fachada, ambientes e demais aplicações','Compartilhamento dos materiais institucionais disponíveis','Disponibilização de informações complementares']},
+ {id:'e02',name:'Apresentação e aprovação do logotipo',when:'07.12.2026',sub:'Reunião de aprovação do logotipo',key:true,badge:'Marco de aprovação obrigatório',
+  desc:'Apresentação de duas direções conceituais de identidade e logotipo, cada uma com uma possibilidade distinta de evolução da marca. A EQUIP avalia os caminhos criativos e escolhe uma direção para desenvolvimento.',
+  obj:'Definir a direção criativa. A decisão sobre o logotipo é fundamental porque todos os demais elementos da identidade serão construídos a partir dela.',
+  ent:['Duas direções conceituais de identidade e logotipo','Apresentação comparativa dos dois caminhos'],
+  entLabel:'Entregáveis',
+  cli:['Participar da reunião estratégica','Avaliar as duas direções apresentadas','Escolher uma direção para desenvolvimento'],
+  mark:{t:'Marco de aprovação obrigatório',p:'Nenhuma aplicação definitiva é desenvolvida antes desta escolha. A direção aprovada aqui é a base de todo o sistema visual.'}},
+ {id:'e03',name:'Desenvolvimento da identidade',when:'07 a 14.12.2026',sub:'Após a reunião de 07.12',
+  desc:'A direção escolhida ganha corpo e se transforma em um sistema completo, pronto para ser aplicado com consistência.',
+  obj:'Construir o sistema visual definitivo a partir da direção aprovada na etapa 02.',
+  ent:['Refinamento da direção aprovada','Desenvolvimento do sistema visual','Definição de cores','Definição tipográfica','Elementos gráficos complementares','Assinaturas e versões da marca','Desenvolvimento das primeiras aplicações'],
+  entLabel:'Atividades',
+  cli:['Enviar as informações de contato que vão compor o cartão de visita','Estar disponível para dúvidas pontuais do estúdio']},
+ {id:'e04',name:'Primeira apresentação',when:'15.12.2026',sub:'Entrega das primeiras versões',key:true,badge:'Apresentação para validação',
+  desc:'Apresentação das primeiras versões da identidade visual, do logotipo refinado, do sistema visual, das aplicações demonstrativas e do cartão de visita.',
+  obj:'Permitir que a EQUIP avalie o desenvolvimento e encaminhe suas considerações.',
+  ent:['Identidade visual','Logotipo refinado','Sistema visual','Aplicações demonstrativas','Cartão de visita'],
+  entLabel:'Apresentado nesta etapa',
+  cli:['Avaliar as versões apresentadas','Reunir os comentários da equipe em um único retorno consolidado'],
+  mark:{t:'Apresentação para validação',p:'O retorno da EQUIP orienta as rodadas de ajuste da etapa seguinte.',out:true}},
+ {id:'e05',name:'Ajustes e finalização',when:'Após a primeira apresentação',sub:'Prazo alinhado conforme as aprovações',
+  desc:'Os comentários são consolidados e aplicados nas rodadas de ajuste previstas — duas por etapa criativa, cada uma a partir de um retorno consolidado. Com a identidade aprovada, finalizamos cartão, guia e arquivos.',
+  obj:'Chegar à aprovação definitiva da identidade, que também libera o início da Fase 02.',
+  ent:['Consolidação dos comentários','Rodadas de ajustes previstas','Aprovação definitiva da identidade','Finalização do cartão de visita','Desenvolvimento do guia básico','Organização dos ativos finais','Preparação dos arquivos de entrega'],
+  entLabel:'Atividades',
+  cli:['Enviar comentários consolidados','Registrar a aprovação final por e-mail ou WhatsApp'],
+  mark:{t:'Aprovação definitiva da identidade',p:'É o primeiro requisito para o início do catálogo institucional.'}}
+];
+const F2 = [
+ {id:'e06',name:'Briefing e organização do conteúdo',when:'A definir',sub:'Após a identidade aprovada',
+  desc:'Reunimos tudo o que o catálogo precisa apresentar, a partir dos conteúdos fornecidos pela EQUIP.',
+  obj:'Ter em mãos todo o material necessário para estruturar o catálogo sem lacunas.',
+  ent:['Recebimento das informações institucionais','Relação de categorias e grupos de produtos','Serviços e soluções','Marcas parceiras e distribuidores autorizados','Fotografias e materiais de apoio'],
+  entLabel:'Atividades',
+  cli:['Fornecer e validar os conteúdos']},
+ {id:'e07',name:'Estruturação editorial',when:'A definir',sub:'Após o conteúdo recebido',
+  desc:'Definição de como o catálogo se organiza e de como o leitor percorre o portfólio da EQUIP.',
+  obj:'Validar a arquitetura antes da diagramação, para que cada página tenha função clara.',
+  ent:['Definição da arquitetura do catálogo','Organização das seções','Hierarquia de informações','Distribuição das categorias','Planejamento da quantidade de páginas'],
+  entLabel:'Atividades',
+  cli:['Validar estrutura, categorias e organização das informações']},
+ {id:'e08',name:'Projeto gráfico e diagramação',when:'A definir',sub:'Limite de até 100 páginas',
+  desc:'A identidade aprovada é aplicada à linguagem editorial do catálogo, página a página.',
+  obj:'Construir uma apresentação clara e funcional do portfólio, consistente com a nova marca.',
+  ent:['Aplicação da identidade visual','Desenvolvimento da linguagem editorial','Diagramação das páginas','Organização de imagens e informações','Desenvolvimento de uma apresentação clara e funcional'],
+  entLabel:'Atividades',
+  cli:['Responder dúvidas sobre conteúdo técnico e informações de produtos'],
+  mark:{t:'Limite do catálogo',p:'Até 100 páginas.',out:true}},
+ {id:'e09',name:'Validação e finalização',when:'A definir',sub:'Após a diagramação',
+  desc:'O catálogo é apresentado para avaliação, ajustado e preparado para distribuição digital e impressão.',
+  obj:'Entregar o catálogo final pronto para circular e para seguir à gráfica escolhida pela EQUIP.',
+  ent:['Apresentação para avaliação','Consolidação dos comentários','Ajustes previstos','Preparação dos arquivos finais','Entrega dos PDFs e arquivos fechados para gráfica'],
+  entLabel:'Atividades',
+  cli:['Validar todos os dados e conteúdos','Enviar comentários consolidados','Aprovar a versão final']}
+];
+
+const MEETS = [
+ {n:'01',t:'Apresentação e aprovação do logotipo',when:'07.12.2026',st:'A confirmar',obj:'Apresentar as direções criativas, avaliar as possibilidades de evolução da marca e selecionar a direção que será desenvolvida.',link:'#e02'},
+ {n:'02',t:'Validação do sistema visual',when:'Após a aprovação do logotipo, durante o desenvolvimento da identidade',st:'A confirmar',obj:'Apresentar as aplicações, discutir o sistema visual, validar as diretrizes e alinhar os desdobramentos da marca.',link:'#e04'},
+ {n:'03',t:'Alinhamento editorial do catálogo',when:'Após a conclusão da identidade visual',st:'A confirmar',obj:'Validar a estrutura, as categorias, a organização das informações e a arquitetura editorial do catálogo.',link:'#e07'}
+];
+
+const CHECKS = [
+ {t:'Antes do desenvolvimento',items:['Enviar fotografias das aplicações atuais da marca','Disponibilizar materiais institucionais','Compartilhar referências relevantes','Indicar o responsável pelas aprovações']},
+ {t:'Durante a identidade',items:['Participar da reunião de aprovação do logotipo','Escolher a direção criativa','Consolidar comentários','Validar as apresentações']},
+ {t:'Antes do catálogo',items:['Enviar briefing editorial','Organizar a relação de categorias e grupos de produtos','Fornecer informações institucionais e técnicas','Enviar fotografias disponíveis','Validar todos os dados e conteúdos']}
+];
+
+const DELIV = [
+ {t:'Identidade visual',items:['Duas propostas conceituais','Uma direção refinada','Logotipo e versões alternativas','Sistema de cores','Tipografia','Elementos gráficos','Aplicações demonstrativas','Arquivos finais']},
+ {t:'Cartão de visita',items:['Um modelo institucional','Arquivo para impressão','Versão digital']},
+ {t:'Guia de identidade',items:['Guia básico de identidade em PDF','Orientações de utilização','Regras de aplicação']},
+ {t:'Catálogo institucional',items:['Projeto editorial','Organização de categorias','Diagramação de até 100 páginas','Arquivos digitais finais','Arquivo fechado para gráfica']}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+const stChip = s => `<span class="st"><i class="dot ${ST_DOT[s]||''}"></i>${esc(ST_LABEL[s]||s)}</span>`;
+
+/* régua */
+const daysEl = document.getElementById('days');
+const wd = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+let dh = '';
+for (let d = 1; d <= 15; d++) {
+  const w = new Date(2026, 11, d).getDay();
+  dh += `<div class="day${w===0||w===6?' we':''}"><b>${String(d).padStart(2,'0')}</b><i>${wd[w]}</i></div>`;
+}
+dh += `<div class="day phase2cell"><span class="mono"><span class="lg">Fase 02 · após aprovação</span><span class="sh">F02</span></span></div>`;
+daysEl.innerHTML = dh;
+
+/* legenda */
+document.getElementById('legend').innerHTML = Object.keys(ST_LABEL).map(stChip).join('');
+
+/* etapas */
+const stageHTML = (s, i) => {
+  const st = STATUS[s.id] || 'planejada';
+  return `<li class="stage${s.key?' key':''}" id="${s.id}">
+  <button type="button" aria-expanded="false" aria-controls="${s.id}-b">
+    <span class="num">${s.id.slice(1)}</span>
+    <span class="name">${esc(s.name)}${s.badge?`<br><span class="badge${s.mark&&!s.mark.out?' solid':''}">${esc(s.badge)}</span>`:''}</span>
+    <span class="when">${esc(s.when)}<small>${esc(s.sub)}</small></span>
+    <span class="stc">${stChip(st)}</span>
+    <span class="tog" aria-hidden="true"></span>
+  </button>
+  <div class="body" id="${s.id}-b" role="region" aria-label="${esc(s.name)}"><div><div class="inner">
+    <p class="desc">${esc(s.desc)}</p>
+    <div class="obj"><span class="mono">Objetivo</span><p>${esc(s.obj)}</p></div>
+    <div class="col c1"><span class="mono">${esc(s.entLabel)}</span><ul>${li(s.ent)}</ul></div>
+    <div class="col c2"><span class="mono">Participação da EQUIP</span><ul>${li(s.cli)}</ul></div>
+    ${s.mark?`<div class="mk${s.mark.out?' line':''}"><div><span class="mono">${esc(s.mark.t)}</span><p>${esc(s.mark.p)}</p></div></div>`:''}
+  </div></div></div></li>`;
+};
+document.getElementById('f1').innerHTML = F1.map(stageHTML).join('');
+document.getElementById('f2').innerHTML = F2.map(stageHTML).join('');
+
+const counts = Object.values(STATUS).reduce((a,s)=>(a[s]=(a[s]||0)+1,a),{});
+if (!counts.dev && !counts.aguardando && !counts.aprovada && !counts.concluida) {
+  document.getElementById('statusline').textContent = 'Projeto em preparação · nenhuma etapa iniciada';
+} else {
+  document.getElementById('statusline').textContent = Object.entries(counts).filter(([k])=>k!=='planejada').map(([k,v])=>`${v} ${ST_LABEL[k].toLowerCase()}`).join(' · ');
+}
+
+const setOpen = (el, open) => {
+  el.classList.toggle('open', open);
+  el.querySelector('button').setAttribute('aria-expanded', String(open));
+};
+document.querySelectorAll('.stage>button').forEach(b => b.addEventListener('click', () => setOpen(b.parentElement, !b.parentElement.classList.contains('open'))));
+const ta = document.getElementById('toggleall');
+ta.addEventListener('click', () => {
+  const open = ta.getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('.stage').forEach(s => setOpen(s, open));
+  ta.setAttribute('aria-pressed', String(open));
+  ta.textContent = open ? 'Fechar todas' : 'Abrir todas';
+});
+/* abrir etapa ao chegar por âncora (régua, reuniões) */
+const openFromHash = () => {
+  const h = location.hash.slice(1);
+  const el = h && document.getElementById(h);
+  if (el && el.classList.contains('stage')) setOpen(el, true);
+};
+addEventListener('hashchange', openFromHash);
+openFromHash();
+setOpen(document.getElementById('e02'), true);
+
+/* reuniões */
+document.getElementById('meets').innerHTML = MEETS.map(m => `<article class="meet rv">
+  <button type="button" aria-expanded="false" aria-controls="m${m.n}">
+    <div class="n">${m.n}</div>
+    <h3>${esc(m.t)}</h3>
+    <div class="row"><span class="pill">${esc(m.st)}</span><span class="more">Objetivo</span></div>
+    <p class="mono" style="margin:12px 0 0">${esc(m.when)}</p>
+  </button>
+  <div class="body" id="m${m.n}"><div><p class="mp"><b>Objetivo</b>${esc(m.obj)}<br><a href="${m.link}" class="mono" style="display:inline-block;margin-top:12px">Ver no cronograma →</a></p></div></div>
+</article>`).join('');
+document.querySelectorAll('.meet>button').forEach(b => b.addEventListener('click', () => {
+  const m = b.parentElement, o = !m.classList.contains('open');
+  m.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o));
+}));
+
+/* checklist (salvo só neste navegador) */
+const KEY = 'equip-checklist-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+document.getElementById('checks').innerHTML = CHECKS.map((g, gi) => `<div class="ck rv" style="--d:${gi*0.1}s">
+  <span class="mono">Etapa ${gi+1} de 3</span><h3>${esc(g.t)}</h3>
+  ${g.items.map((it, ii) => { const id = `c${gi}-${ii}`; return `<label for="${id}"><input type="checkbox" id="${id}" ${saved[id]?'checked':''}><span>${esc(it)}</span></label>`; }).join('')}
+  <div class="count mono" data-g="${gi}"></div></div>`).join('');
+const updCounts = () => CHECKS.forEach((g, gi) => {
+  const n = g.items.filter((_, ii) => document.getElementById(`c${gi}-${ii}`).checked).length;
+  document.querySelector(`.count[data-g="${gi}"]`).textContent = `${n} de ${g.items.length} itens marcados`;
+});
+document.querySelectorAll('.ck input').forEach(i => i.addEventListener('change', () => {
+  saved[i.id] = i.checked;
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  updCounts();
+}));
+document.getElementById('resetchecks').addEventListener('click', () => {
+  document.querySelectorAll('.ck input').forEach(i => i.checked = false);
+  saved = {}; try { localStorage.removeItem(KEY); } catch (e) {}
+  updCounts();
+});
+updCounts();
+
+/* entregáveis: galeria com snap */
+const track = document.getElementById('track');
+track.innerHTML = DELIV.map((d, i) => `<article class="card"><span class="n" aria-hidden="true">0${i+1}</span><h3>${esc(d.t)}</h3><ul>${li(d.items)}</ul></article>`).join('');
+const prev = document.getElementById('prev'), next = document.getElementById('next');
+const step = () => { const c = track.querySelector('.card'); return c ? c.getBoundingClientRect().width + 24 : 300; };
+const navState = () => {
+  const max = track.scrollWidth - track.clientWidth - 2;
+  prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max;
+  document.querySelector('.gal-nav').style.visibility = max <= 0 ? 'hidden' : 'visible';
+};
+prev.addEventListener('click', () => track.scrollBy({left:-step(), behavior:'smooth'}));
+next.addEventListener('click', () => track.scrollBy({left:step(), behavior:'smooth'}));
+track.addEventListener('keydown', e => { if (e.key==='ArrowRight'){e.preventDefault();next.click()} if (e.key==='ArrowLeft'){e.preventDefault();prev.click()} });
+track.addEventListener('scroll', navState, {passive:true});
+const tro = new ResizeObserver(navState); tro.observe(track);
+
+/* títulos: divide em palavras (WordAnim da referência) */
+document.querySelectorAll('[data-words]').forEach(h => {
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = part; frag.appendChild(s);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) walk(n);
+  });
+  walk(h);
+  h.setAttribute('aria-label', h.textContent);
+});
+
+/* reveal ao cruzar ~85% da tela (start "a0t − 85vh") */
+const enhanced = document.documentElement.classList.contains('enhance');
+const revealTargets = document.querySelectorAll('.rv,[data-words],#tracks');
+if (enhanced && 'IntersectionObserver' in window) {
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px'});
+  revealTargets.forEach(el => rio.observe(el));
+} else revealTargets.forEach(el => el.classList.add('in'));
+
+/* nav ativa */
+const links = [...document.querySelectorAll('#links a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+const nio = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    const on = links.find(a => a.classList.contains('on'));
+    if (on) { const box = on.parentElement; box.scrollTo({left: on.offsetLeft - box.clientWidth/2 + on.clientWidth/2, behavior:'smooth'}); }
+  }
+}), {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s => s && nio.observe(s));
+
+/* scrub: linha de dependência entre as fases desenha conforme o scroll (keyframe t−100vh → t−30vh) */
+const dep = document.getElementById('depline'), phases = document.getElementById('phases'), topBtn = document.getElementById('top');
+let raf = 0;
+const tick = () => {
+  raf = 0;
+  if (enhanced) {
+    const r = phases.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.7)));
+    dep.style.setProperty('--p', p.toFixed(3));
+  }
+  topBtn.classList.toggle('show', scrollY > innerHeight * 0.9);
+};
+const sched = () => { if (!raf) raf = requestAnimationFrame(tick); };
+addEventListener('scroll', sched, {passive:true});
+addEventListener('resize', sched);
+tick();
+topBtn.addEventListener('click', () => { scrollTo({top:0, behavior: enhanced ? 'smooth' : 'auto'}); document.querySelector('.brand').focus({preventScroll:true}); });
+}
+</script>
+</body>
+</html>
