@@ -67,6 +67,20 @@ button{font:inherit;color:inherit}
 .links a{flex:none;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:10px 10px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
 .links a:hover{color:var(--ink)}
 .links a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--ink);cursor:pointer;place-items:center}
+.burger svg{width:22px;height:22px;overflow:visible}
+.burger path{transition:transform .35s var(--ease);transform-box:view-box;transform-origin:12px 12px}
+.nav.open .burger .l1{transform:translateY(4px) rotate(45deg)}
+.nav.open .burger .l2{transform:translateY(-4px) rotate(-45deg)}
+@media (max-width:900px){
+  .burger{display:grid}
+  .links{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;overflow:visible;background:var(--paper);border-bottom:1px solid var(--line);padding:6px var(--gut) 22px;box-shadow:0 24px 48px -12px rgba(0,0,0,.18);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s linear .35s}
+  .nav.open .links{visibility:visible;opacity:1;transform:none;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s}
+  .links a{display:flex;justify-content:space-between;align-items:center;font:700 1.35rem/1.2 var(--sans);letter-spacing:-.02em;text-transform:none;color:var(--ink);padding:15px 0;border-bottom:1px solid var(--subtle)}
+  .links a::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.35}
+  .links a.on{border-bottom-color:var(--subtle)}
+  .links a.on::after{width:8px;height:8px;border:0;background:var(--ink);transform:none;opacity:1}
+}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(3.5rem,9vw,8rem) 0 clamp(3rem,6vw,5rem)}
@@ -328,6 +342,7 @@ button{font:inherit;color:inherit}
 <nav class="nav" aria-label="Seções">
   <div class="wrap">
     <a class="brand" href="#inicio">Murilo Ortega<span>Equip · Cronograma</span></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="l1" d="M3 8h18"/><path class="l2" d="M3 16h18"/></svg></button>
     <div class="links" id="links">
       <a href="#visao">Visão geral</a>
       <a href="#cronograma">Cronograma</a>
@@ -807,6 +822,21 @@ if (enhanced && 'IntersectionObserver' in window) {
   revealTargets.forEach(el => rio.observe(el));
 } else revealTargets.forEach(el => el.classList.add('in'));
 
+/* menu hambúrguer (até 900px) */
+const nav = document.querySelector('.nav'), burger = document.getElementById('burger');
+const setMenu = open => {
+  nav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+};
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); burger.focus(); } });
+document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
+const mq = matchMedia('(min-width: 901px)');
+const onMq = () => { if (mq.matches) setMenu(false); };
+mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq);
+
 /* nav ativa */
 const links = [...document.querySelectorAll('#links a')];
 const secs = links.map(a => document.querySelector(a.getAttribute('href')));
@@ -814,7 +844,7 @@ const nio = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) {
     links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
     const on = links.find(a => a.classList.contains('on'));
-    if (on) { const box = on.parentElement; box.scrollTo({left: on.offsetLeft - box.clientWidth/2 + on.clientWidth/2, behavior:'smooth'}); }
+    if (on && mq.matches) { const box = on.parentElement; box.scrollTo({left: on.offsetLeft - box.clientWidth/2 + on.clientWidth/2, behavior:'smooth'}); }
   }
 }), {rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s => s && nio.observe(s));
