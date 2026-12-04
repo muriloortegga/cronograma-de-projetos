@@ -14,7 +14,7 @@
 <style>
 /* VOICE: editorial de estúdio — calmo, preciso, acolhedor; o cliente acompanha, não lê contrato.
    IDEA: um caderno de produção impresso: régua de datas, fichas de etapa, carimbo de aprovação.
-   PICTURE: régua de dezembro no hero com as janelas das etapas e o marco de 04.12; Fase 02 em tracejado, sem datas.
+   PICTURE: régua de dezembro no hero com as janelas das etapas e o marco de 14.12; Fase 02 em tracejado, sem datas.
    COLOUR & TYPE: DS Murilo Ortega — tinta #252422 sobre papel #f4f4f4, branco, cinzas; DM Sans 700 + itálico cinza, DM Mono nos rótulos.
    LAYOUT: grid 12 col até 1425px, hairlines entre seções, nav local com vidro fosco; motion: reveal escalonado + scrub de dependência. */
 :root{
@@ -350,7 +350,7 @@ button{font:inherit;color:inherit}
       <p class="rv" style="--d:.15s">Planejamento, criação e desenvolvimento de uma nova linguagem visual para fortalecer a apresentação da EQUIP Transmissões.</p>
       <div class="meta rv" style="--d:.25s">
         <div><span class="mono">Projeto</span><b>Evolução de marca e materiais institucionais</b></div>
-        <div><span class="mono">Início</span><b>01.12.2026</b></div>
+        <div><span class="mono">Início</span><b>07.12.2026</b></div>
         <div><span class="mono">Responsável criativo</span><b>Murilo Ortega</b></div>
       </div>
     </div>
@@ -363,13 +363,13 @@ button{font:inherit;color:inherit}
       <div class="ruler-scroll">
         <div class="rgrid" id="days"></div>
         <div class="tracks" id="tracks">
-          <a class="bar" href="#e01" style="grid-column:1/5;--d:.1s" title="Etapa 01 · Imersão e diagnóstico · 01 a 04.12">01 · Imersão</a>
-          <span style="grid-column:5/7"></span>
-          <a class="bar flag" href="#e02" style="grid-column:7/8;--d:.25s" title="Etapa 02 · Reunião de aprovação do logotipo · 07.12">02</a>
-          <span style="grid-column:8/16"></span>
-          <span style="grid-column:1/7"></span>
-          <a class="bar soft" href="#e03" style="grid-column:7/15;--d:.4s" title="Etapa 03 · Desenvolvimento da identidade · 07 a 14.12">03 · Desenvolvimento</a>
-          <a class="bar" href="#e04" style="grid-column:15/16;--d:.55s" title="Etapa 04 · Primeira apresentação · 15.12">04</a>
+          <a class="bar" href="#e01" style="grid-column:1/6;--d:.1s" title="Etapa 01 · Imersão e diagnóstico · 07 a 11.12">01 · Imersão</a>
+          <span style="grid-column:6/8"></span>
+          <a class="bar flag" href="#e02" style="grid-column:8/9;--d:.25s" title="Etapa 02 · Reunião de aprovação do logotipo · 14.12">02</a>
+          <span style="grid-column:9/16"></span>
+          <span style="grid-column:1/8"></span>
+          <a class="bar soft" href="#e03" style="grid-column:8/15;--d:.4s" title="Etapa 03 · Desenvolvimento da identidade · 14 a 20.12">03 · Desenvolvimento</a>
+          <a class="bar" href="#e04" style="grid-column:15/16;--d:.55s" title="Etapa 04 · Primeira apresentação · 21.12">04</a>
           <a class="bar ghost" href="#fase2" style="grid-column:16/17;grid-row:1/3;height:auto;line-height:1.3;padding:10px;white-space:normal;--d:.7s" title="Fase 02 · sem datas definidas">05 → Fase 02 · a definir</a>
         </div>
       </div>
@@ -378,7 +378,7 @@ button{font:inherit;color:inherit}
         <span><i class="sw s"></i>Desenvolvimento</span>
         <span><i class="sw g"></i>Datas a definir</span>
         <span><i class="sw w"></i>Fim de semana</span>
-        <span>◆ Reunião de aprovação · 07.12</span><span>04 · Primeira apresentação · 15.12</span>
+        <span>◆ Reunião de aprovação · 14.12</span><span>04 · Primeira apresentação · 21.12</span>
       </div>
     </div>
   </div>
@@ -394,7 +394,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="phases" id="phases">
       <article class="ph rv">
-        <span class="mono">Fase 01 · Início 01.12.2026</span>
+        <span class="mono">Fase 01 · Início 07.12.2026</span>
         <h3>Identidade e sistema visual</h3>
         <ul>
           <li>Diagnóstico e direção criativa</li>
@@ -576,26 +576,26 @@ const ST_LABEL = {planejada:'Planejada',dev:'Em desenvolvimento',aguardando:'Agu
 const ST_DOT = {planejada:'',dev:'dev',aguardando:'aguardando',aprovada:'aprovada',concluida:'concluida'};
 
 const F1 = [
- {id:'e01',name:'Imersão e diagnóstico',when:'01 a 04.12.2026',sub:'Primeira semana de dezembro',
+ {id:'e01',name:'Imersão e diagnóstico',when:'07 a 11.12.2026',sub:'Primeira semana de dezembro',
   desc:'Leitura completa da marca como ela existe hoje: identidade, materiais, presença digital e aplicações físicas no dia a dia da empresa.',
   obj:'Entender o que a EQUIP construiu em 23 anos e o que precisa evoluir, antes de qualquer proposta visual.',
   ent:['Análise da identidade atual','Avaliação dos materiais existentes','Análise da presença digital','Estudo das aplicações físicas da marca','Organização das referências e necessidades'],
   entLabel:'Atividades',
   cli:['Envio de fotografias de veículos, uniformes, caixas, fachada, ambientes e demais aplicações','Compartilhamento dos materiais institucionais disponíveis','Disponibilização de informações complementares']},
- {id:'e02',name:'Apresentação e aprovação do logotipo',when:'07.12.2026',sub:'Reunião de aprovação do logotipo',key:true,badge:'Marco de aprovação obrigatório',
+ {id:'e02',name:'Apresentação e aprovação do logotipo',when:'14.12.2026',sub:'Reunião de aprovação do logotipo',key:true,badge:'Marco de aprovação obrigatório',
   desc:'Apresentação de duas direções conceituais de identidade e logotipo, cada uma com uma possibilidade distinta de evolução da marca. A EQUIP avalia os caminhos criativos e escolhe uma direção para desenvolvimento.',
   obj:'Definir a direção criativa. A decisão sobre o logotipo é fundamental porque todos os demais elementos da identidade serão construídos a partir dela.',
   ent:['Duas direções conceituais de identidade e logotipo','Apresentação comparativa dos dois caminhos'],
   entLabel:'Entregáveis',
   cli:['Participar da reunião estratégica','Avaliar as duas direções apresentadas','Escolher uma direção para desenvolvimento'],
   mark:{t:'Marco de aprovação obrigatório',p:'Nenhuma aplicação definitiva é desenvolvida antes desta escolha. A direção aprovada aqui é a base de todo o sistema visual.'}},
- {id:'e03',name:'Desenvolvimento da identidade',when:'07 a 14.12.2026',sub:'Após a reunião de 07.12',
+ {id:'e03',name:'Desenvolvimento da identidade',when:'14 a 20.12.2026',sub:'Após a reunião de 14.12',
   desc:'A direção escolhida ganha corpo e se transforma em um sistema completo, pronto para ser aplicado com consistência.',
   obj:'Construir o sistema visual definitivo a partir da direção aprovada na etapa 02.',
   ent:['Refinamento da direção aprovada','Desenvolvimento do sistema visual','Definição de cores','Definição tipográfica','Elementos gráficos complementares','Assinaturas e versões da marca','Desenvolvimento das primeiras aplicações'],
   entLabel:'Atividades',
   cli:['Enviar as informações de contato que vão compor o cartão de visita','Estar disponível para dúvidas pontuais do estúdio']},
- {id:'e04',name:'Primeira apresentação',when:'15.12.2026',sub:'Entrega das primeiras versões',key:true,badge:'Apresentação para validação',
+ {id:'e04',name:'Primeira apresentação',when:'21.12.2026',sub:'Entrega das primeiras versões',key:true,badge:'Apresentação para validação',
   desc:'Apresentação das primeiras versões da identidade visual, do logotipo refinado, do sistema visual, das aplicações demonstrativas e do cartão de visita.',
   obj:'Permitir que a EQUIP avalie o desenvolvimento e encaminhe suas considerações.',
   ent:['Identidade visual','Logotipo refinado','Sistema visual','Aplicações demonstrativas','Cartão de visita'],
@@ -639,7 +639,7 @@ const F2 = [
 ];
 
 const MEETS = [
- {n:'01',t:'Apresentação e aprovação do logotipo',when:'07.12.2026',st:'A confirmar',obj:'Apresentar as direções criativas, avaliar as possibilidades de evolução da marca e selecionar a direção que será desenvolvida.',link:'#e02'},
+ {n:'01',t:'Apresentação e aprovação do logotipo',when:'14.12.2026',st:'A confirmar',obj:'Apresentar as direções criativas, avaliar as possibilidades de evolução da marca e selecionar a direção que será desenvolvida.',link:'#e02'},
  {n:'02',t:'Validação do sistema visual',when:'Após a aprovação do logotipo, durante o desenvolvimento da identidade',st:'A confirmar',obj:'Apresentar as aplicações, discutir o sistema visual, validar as diretrizes e alinhar os desdobramentos da marca.',link:'#e04'},
  {n:'03',t:'Alinhamento editorial do catálogo',when:'Após a conclusão da identidade visual',st:'A confirmar',obj:'Validar a estrutura, as categorias, a organização das informações e a arquitetura editorial do catálogo.',link:'#e07'}
 ];
@@ -665,7 +665,7 @@ const stChip = s => `<span class="st"><i class="dot ${ST_DOT[s]||''}"></i>${esc(
 const daysEl = document.getElementById('days');
 const wd = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 let dh = '';
-for (let d = 1; d <= 15; d++) {
+for (let d = 7; d <= 21; d++) {
   const w = new Date(2026, 11, d).getDay();
   dh += `<div class="day${w===0||w===6?' we':''}"><b>${String(d).padStart(2,'0')}</b><i>${wd[w]}</i></div>`;
 }
